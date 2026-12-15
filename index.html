@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoArchitect AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09111f;color:#eaf0ff;font-family:Arial,sans-serif}
+header{padding:22px 7%;border-bottom:1px solid #24344d;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#71b7ff}
+.tag{color:#9baec9;font-size:13px}
+main{max-width:1050px;margin:55px auto;padding:20px}
+.hero{text-align:center;margin-bottom:35px}
+h1{font-size:42px;margin-bottom:12px}
+.hero p,.muted{color:#a7b6cc;line-height:1.6}
+.panel{background:#111d30;border:1px solid #263c59;border-radius:15px;padding:25px;margin-bottom:22px}
+label{display:block;font-weight:bold;margin-bottom:12px}
+textarea,input,select{width:100%;padding:14px;border:1px solid #354a68;border-radius:9px;background:#091526;color:white;font-size:15px;margin-bottom:18px}
+textarea{min-height:125px;resize:vertical}
+button{background:#2688ee;color:white;border:0;padding:14px 22px;border-radius:9px;font-size:15px;font-weight:bold;cursor:pointer}
+button:hover{background:#126ac8}
+button:disabled{opacity:.5;cursor:wait}
+.output{display:none}
+.result{background:#091526;border:1px solid #293e5b;padding:17px;border-radius:10px;margin-top:14px;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+.item{border-left:3px solid #439eff;padding:12px;margin:12px 0;background:#15243a;border-radius:5px}
+footer{text-align:center;padding:30px;color:#71839d;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">AutoArchitect AI</div>
+<div class="tag">AI Software Engineering Platform</div>
+</header>
+<main>
+<section class="hero">
+<h1>Build software smarter.</h1>
+<p>Transform your software idea into a structured development architecture.</p>
+</section>
+
+<section class="panel">
+<h2>Software Idea Interpreter</h2>
+<p class="muted">Describe the application you want to build.</p>
+<label for="idea">Your software idea</label>
+<textarea id="idea" placeholder="Example: I want to build an online learning platform where students can take courses, complete quizzes and track progress."></textarea>
+
+<label for="type">Application type</label>
+<select id="type">
+<option>Web Application</option>
+<option>Mobile Application</option>
+<option>SaaS Platform</option>
+<option>AI Application</option>
+<option>Marketplace</option>
+</select>
+<button id="generate" onclick="generateArchitecture()">Generate Architecture</button>
+<p id="status" class="muted"></p>
+</section>
+
+<section id="output" class="panel output">
+<h2>Your Software Architecture</h2>
+<div id="result" class="result"></div>
+<button onclick="downloadArchitecture()">Download Architecture</button>
+</section>
+</main>
+<footer>AutoArchitect AI © 2026 | Early Prototype</footer>
+
+<script>
+let architecture = "";
+
+function generateArchitecture(){
+const idea=document.getElementById("idea").value.trim();
+const type=document.getElementById("type").value;
+if(!idea){
+document.getElementById("status").textContent="Please describe your software idea first.";
+return;
+}
+const words=idea.toLowerCase();
+let features=["User interface","User accounts","Core application logic","Data storage","Testing and validation"];
+if(words.includes("payment")||words.includes("buy")||words.includes("sell"))features.push("Payment and transaction management");
+if(words.includes("course")||words.includes("student")||words.includes("learn"))features.push("Learning and progress management");
+if(words.includes("chat")||words.includes("message"))features.push("Messaging system");
+if(words.includes("ai")||words.includes("artificial intelligence"))features.push("AI integration layer");
+
+architecture=
+"AUTOARCHITECT AI — SOFTWARE ARCHITECTURE\n\n"+
+"PROJECT IDEA:\n"+idea+"\n\n"+
+"APPLICATION TYPE:\n"+type+"\n\n"+
+"PROPOSED COMPONENTS:\n"+
+features.map((f,i)=>(i+1)+". "+f).join("\n")+
+"\n\nSUGGESTED DEVELOPMENT ORDER:\n"+
+"1. Define requirements.\n"+
+"2. Design the interface.\n"+
+"3. Build core application logic.\n"+
+"4. Connect data storage.\n"+
+"5. Test each component.\n"+
+"6. Deploy after security and quality checks.\n\n"+
+"STATUS: Initial rule-based architecture proposal.\n"+
+"NOTE: This prototype does not yet generate or test executable software.";
+
+document.getElementById("result").textContent=architecture;
+document.getElementById("output").style.display="block";
+document.getElementById("status").textContent="Architecture generated successfully.";
+document.getElementById("output").scrollIntoView({behavior:"smooth"});
+}
+
+function downloadArchitecture(){
+if(!architecture)return;
+const blob=new Blob([architecture],{type:"text/plain"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="autoarchitect-architecture.txt";
+a.click();
+URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
