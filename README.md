@@ -134,4 +134,141 @@ URL.revokeObjectURL(url);
 })();
 </script>
 </body>
+<section class="panel" id="code-engine" style="max-width:900px;margin:35px auto">
+  <h2>AutoArchitect AI — Code Generation Engine</h2>
+  <p>Generate a starter web application from your project description.</p>
+
+  <label for="codeIdea">Describe the application</label>
+  <textarea id="codeIdea" placeholder="Example: A student task manager with task creation and completion tracking."></textarea>
+
+  <label for="codeType">Choose starter application</label>
+  <select id="codeType">
+    <option value="dashboard">Business dashboard</option>
+    <option value="tasks">Task manager</option>
+    <option value="landing">Landing page</option>
+  </select>
+
+  <button onclick="generateStarterCode()">Generate starter code</button>
+
+  <div id="codeStatus" role="status"></div>
+  <div class="tabs" style="margin-top:18px">
+    <button class="tab active" onclick="showCode('html')">HTML</button>
+    <button class="tab" onclick="showCode('css')">CSS</button>
+    <button class="tab" onclick="showCode('js')">JavaScript</button>
+  </div>
+  <textarea id="generatedCode" rows="14" readonly placeholder="Your generated code will appear here."></textarea>
+  <div class="actions">
+    <button onclick="downloadSource()">Download source file</button>
+    <button class="secondary" onclick="previewStarter()">Live preview</button>
+  </div>
+  <iframe id="starterPreview" title="Generated application preview"
+    sandbox="allow-scripts"
+    style="width:100%;height:350px;background:white;border:1px solid #293650;border-radius:10px;margin-top:18px"></iframe>
+</section>
+
+<script>
+let starterFiles = {html:"",css:"",js:""};
+let selectedCode = "html";
+
+function generateStarterCode(){
+  const idea = document.getElementById("codeIdea").value.trim();
+  const type = document.getElementById("codeType").value;
+
+  if(idea.length < 5){
+    document.getElementById("codeStatus").textContent =
+      "Please describe your application first.";
+    return;
+  }
+
+  let title = type === "tasks" ? "Task Manager" :
+              type === "landing" ? "Welcome to Our Platform" :
+              "Business Dashboard";
+
+  let content = type === "tasks"
+    ? `<main><h1>${title}</h1><p>${escapeHTML(idea)}</p>
+       <input id="taskInput" placeholder="Enter a task">
+       <button onclick="addTask()">Add task</button>
+       <ul id="taskList"></ul></main>`
+    : type === "landing"
+    ? `<main><h1>${title}</h1><p>${escapeHTML(idea)}</p>
+       <button onclick="alert('Welcome!')">Get started</button></main>`
+    : `<main><h1>${title}</h1><p>${escapeHTML(idea)}</p>
+       <div class="cards"><article><h2>Projects</h2><strong>12</strong></article>
+       <article><h2>Users</h2><strong>128</strong></article>
+       <article><h2>Progress</h2><strong>76%</strong></article></div></main>`;
+
+  starterFiles.html = `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${title}</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>${content}
+<script src="script.js"><\/script>
+</body></html>`;
+
+  starterFiles.css = `body{font-family:Arial,sans-serif;background:#f2f5fb;color:#17223b;margin:0;padding:35px}
+main{max-width:850px;margin:auto;background:white;padding:30px;border-radius:15px}
+h1{color:#3456a0}
+button{background:#3456a0;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer}
+input{padding:12px;border:1px solid #ccc;border-radius:7px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+article{background:#eef2ff;padding:20px;border-radius:10px}
+article strong{font-size:28px}`;
+
+  starterFiles.js = `function addTask(){
+ const input=document.getElementById("taskInput");
+ if(!input || !input.value.trim()) return;
+ const item=document.createElement("li");
+ item.textContent=input.value.trim();
+ document.getElementById("taskList").appendChild(item);
+ input.value="";
+}`;
+
+  document.getElementById("codeStatus").textContent =
+    "Starter application generated. Review each code section.";
+  showCode("html");
+}
+
+function showCode(file){
+  selectedCode=file;
+  document.getElementById("generatedCode").value =
+    starterFiles[file] || "Generate your application first.";
+}
+
+function downloadSource(){
+  if(!starterFiles[selectedCode]){
+    document.getElementById("codeStatus").textContent =
+      "Generate starter code first.";
+    return;
+  }
+  const names={html:"index.html",css:"style.css",js:"script.js"};
+  const blob=new Blob([starterFiles[selectedCode]],{type:"text/plain"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download=names[selectedCode];
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function previewStarter(){
+  if(!starterFiles.html){
+    document.getElementById("codeStatus").textContent =
+      "Generate starter code first.";
+    return;
+  }
+  const html=starterFiles.html.replace(
+    '<link rel="stylesheet" href="style.css">',
+    '<style>'+starterFiles.css+'</style>'
+  ).replace(
+    '<script src="script.js"><\/script>',
+    '<script>'+starterFiles.js+'<\/script>'
+  );
+  document.getElementById("starterPreview").srcdoc=html;
+}
+</script>
+</body>
+</html>
+
 </html>
