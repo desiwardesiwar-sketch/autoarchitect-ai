@@ -503,6 +503,141 @@ document.getElementById("addItem").addEventListener("click",function(){
 });
 <\/script>
 </body>
+<!-- AUTOARCHITECT AI: DATABASE ENGINE -->
+<section id="aa-database" style="max-width:1100px;margin:35px auto;padding:25px;background:#111827;color:white;border-radius:14px;font-family:Arial,sans-serif;">
+  <h2>Database Engine v1.0</h2>
+  <p>Store, search and manage application records.</p>
+
+  <input id="aa-db-name" placeholder="Record name" style="box-sizing:border-box;width:100%;padding:12px;margin:8px 0;">
+  <textarea id="aa-db-details" placeholder="Record details" style="box-sizing:border-box;width:100%;padding:12px;margin:8px 0;min-height:75px;"></textarea>
+  <button id="aa-db-save" style="padding:11px 18px;background:#2563eb;color:white;border:0;border-radius:6px;cursor:pointer;">Save Record</button>
+
+  <h3>Search Records</h3>
+  <input id="aa-db-search" placeholder="Search by name or details" style="box-sizing:border-box;width:100%;padding:12px;margin:8px 0;">
+
+  <p id="aa-db-status" aria-live="polite">Loading records...</p>
+  <div id="aa-db-list"></div>
+
+  <p style="font-size:12px;color:#9ca3af;">Records are stored in this browser on this device. They are not synced to a cloud database.</p>
+</section>
+
+<script>
+(function () {
+  const STORAGE_KEY = "autoarchitect_database_v1";
+  const nameInput = document.getElementById("aa-db-name");
+  const detailsInput = document.getElementById("aa-db-details");
+  const searchInput = document.getElementById("aa-db-search");
+  const saveButton = document.getElementById("aa-db-save");
+  const list = document.getElementById("aa-db-list");
+  const status = document.getElementById("aa-db-status");
+
+  let records = [];
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    records = saved ? JSON.parse(saved) : [];
+    if (!Array.isArray(records)) records = [];
+  } catch (error) {
+    records = [];
+    status.textContent = "Could not read saved records.";
+  }
+
+  function persist() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      return true;
+    } catch (error) {
+      status.textContent = "Storage failed. Your browser may be out of space or blocking storage.";
+      return false;
+    }
+  }
+
+  function render() {
+    list.replaceChildren();
+
+    const query = searchInput.value.trim().toLowerCase();
+    const filtered = records.filter(function (record) {
+      return record.name.toLowerCase().includes(query) ||
+        record.details.toLowerCase().includes(query);
+    });
+
+    status.textContent = filtered.length + " record(s) found. " +
+      records.length + " saved in total.";
+
+    if (!filtered.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "No matching records found.";
+      list.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(function (record) {
+      const card = document.createElement("div");
+      card.style.cssText = "background:#1f2937;padding:15px;margin:12px 0;border-radius:8px;";
+
+      const heading = document.createElement("h3");
+      heading.textContent = record.name;
+
+      const details = document.createElement("p");
+      details.textContent = record.details;
+
+      const remove = document.createElement("button");
+      remove.textContent = "Delete";
+      remove.style.cssText = "padding:9px 15px;background:#dc2626;color:white;border:0;border-radius:5px;cursor:pointer;";
+
+      remove.addEventListener("click", function () {
+        if (!confirm("Delete this record?")) return;
+        const previous = records;
+        records = records.filter(function (item) {
+          return item.id !== record.id;
+        });
+        if (!persist()) {
+          records = previous;
+          return;
+        }
+        render();
+      });
+
+      card.append(heading, details, remove);
+      list.appendChild(card);
+    });
+  }
+
+  saveButton.addEventListener("click", function () {
+    const name = nameInput.value.trim();
+    const details = detailsInput.value.trim();
+
+    if (!name) {
+      status.textContent = "Please enter a record name.";
+      return;
+    }
+
+    const previous = records;
+    records.push({
+      id: Date.now().toString() + Math.random().toString(36).slice(2),
+      name: name,
+      details: details
+    });
+
+    if (!persist()) {
+      records = previous;
+      return;
+    }
+
+    nameInput.value = "";
+    detailsInput.value = "";
+    searchInput.value = "";
+    render();
+    status.textContent = "Record saved successfully.";
+  });
+
+  searchInput.addEventListener("input", render);
+
+  render();
+})();
+</script>
+<!-- END DATABASE ENGINE -->
+
 </html>`;
 
     summary.innerHTML = "<strong>" + safeName + "</strong><p>" +
