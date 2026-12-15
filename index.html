@@ -277,5 +277,121 @@ function copyCurrent(){
  }
 }
 </script>
-</body>
+</body><!-- AUTOARCHITECT AI: CODE GENERATION ENGINE -->
+<section id="aa-code-engine" style="max-width:1100px;margin:35px auto;padding:25px;background:#111827;color:white;border-radius:14px;font-family:Arial,sans-serif;">
+  <h2>Code Generation Engine</h2>
+  <p>Describe your application and generate a starter project.</p>
+
+  <label for="aa-app-type">Application type</label>
+  <select id="aa-app-type" style="display:block;width:100%;padding:12px;margin:10px 0;background:#1f2937;color:white;">
+    <option value="dashboard">Business Dashboard</option>
+    <option value="task">Task Manager</option>
+    <option value="landing">Landing Page</option>
+  </select>
+
+  <label for="aa-description">Describe your application</label>
+  <textarea id="aa-description" placeholder="Example: A dashboard to manage customers and sales..." style="display:block;width:100%;min-height:90px;padding:12px;margin:10px 0;background:#1f2937;color:white;"></textarea>
+
+  <button id="aa-generate" style="padding:12px 20px;background:#2563eb;color:white;border:0;border-radius:7px;cursor:pointer;">
+    Generate Starter Code
+  </button>
+
+  <div id="aa-result" style="display:none;margin-top:20px;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <button type="button" data-aa-tab="html">HTML</button>
+      <button type="button" data-aa-tab="css">CSS</button>
+      <button type="button" data-aa-tab="js">JavaScript</button>
+      <button type="button" id="aa-download">Download Project</button>
+    </div>
+    <textarea id="aa-output" readonly style="width:100%;min-height:300px;padding:12px;background:#030712;color:#a7f3d0;font-family:monospace;"></textarea>
+    <h3>Live Preview</h3>
+    <iframe id="aa-preview" title="Generated application preview" style="width:100%;height:350px;background:white;border:1px solid #555;"></iframe>
+  </div>
+  <p style="font-size:12px;color:#9ca3af;">Starter code is generated using built-in templates. This version does not use an external AI model.</p>
+</section>
+
+<script>
+(function () {
+  const type = document.getElementById("aa-app-type");
+  const description = document.getElementById("aa-description");
+  const generate = document.getElementById("aa-generate");
+  const result = document.getElementById("aa-result");
+  const output = document.getElementById("aa-output");
+  const preview = document.getElementById("aa-preview");
+  const download = document.getElementById("aa-download");
+
+  let files = {};
+  let activeFile = "html";
+
+  function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, function (char) {
+      return {
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#39;"
+      }[char];
+    });
+  }
+
+  function render() {
+    output.value = files[activeFile] || "";
+  }
+
+  generate.addEventListener("click", function () {
+    const appName = description.value.trim();
+
+    if (!appName) {
+      alert("Please describe your application first.");
+      return;
+    }
+
+    const safeName = escapeHTML(appName);
+    let heading = "My Application";
+    let content = "";
+
+    if (type.value === "dashboard") {
+      heading = "Business Dashboard";
+      content = '<div class="cards"><div class="card">Customers<h2>120</h2></div><div class="card">Sales<h2>$4,500</h2></div><div class="card">Orders<h2>85</h2></div></div>';
+    } else if (type.value === "task") {
+      heading = "Task Manager";
+      content = '<input id="taskInput" placeholder="Enter a task"><button onclick="addTask()">Add Task</button><ul id="taskList"></ul>';
+    } else {
+      heading = "Welcome to My Website";
+      content = '<p>Build something useful with your new website.</p><button onclick="alert(\'Thank you for visiting!\')">Get Started</button>';
+    }
+
+    files.html = '<!DOCTYPE html>\n<html>\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>' + safeName + '</title>\n<link rel="stylesheet" href="style.css">\n</head>\n<body>\n<main class="container">\n<h1>' + heading + '</h1>\n<p>Project: ' + safeName + '</p>\n' + content + '\n</main>\n<script src="script.js"><\/script>\n</body>\n</html>';
+
+    files.css = 'body { font-family: Arial, sans-serif; margin: 0; background: #f1f5f9; color: #172033; }\n.container { max-width: 900px; margin: 50px auto; padding: 25px; }\nh1 { color: #2563eb; }\n.cards { display: flex; gap: 15px; flex-wrap: wrap; }\n.card { background: white; padding: 25px; border-radius: 10px; min-width: 150px; box-shadow: 0 2px 8px #0001; }\nbutton { padding: 10px 16px; cursor: pointer; background: #2563eb; color: white; border: 0; border-radius: 5px; }\ninput { padding: 10px; }';
+
+    files.js = 'function addTask() {\n  const input = document.getElementById("taskInput");\n  const list = document.getElementById("taskList");\n  if (!input || !input.value.trim()) return;\n  const item = document.createElement("li");\n  item.textContent = input.value.trim();\n  list.appendChild(item);\n  input.value = "";\n}';
+
+    activeFile = "html";
+    render();
+    preview.srcdoc = files.html.replace('<link rel="stylesheet" href="style.css">', '<style>' + files.css + '</style>').replace('<script src="script.js"><\/script>', '<script>' + files.js + '<\/script>');
+    result.style.display = "block";
+  });
+
+  document.querySelectorAll("[data-aa-tab]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      activeFile = button.dataset.aaTab;
+      render();
+    });
+  });
+
+  download.addEventListener("click", function () {
+    if (!files.html) return;
+    const content = "=== index.html ===\n" + files.html +
+      "\n\n=== style.css ===\n" + files.css +
+      "\n\n=== script.js ===\n" + files.js;
+    const blob = new Blob([content], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "autoarchitect-generated-project.txt";
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+})();
+</script>
+<!-- END CODE GENERATION ENGINE -->
 </html>
