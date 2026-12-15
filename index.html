@@ -4,115 +4,277 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AutoArchitect AI</title>
+<title>AutoArchitect AI | Software Engineering Platform</title>
 <style>
+:root{--bg:#0b1020;--panel:#141c30;--panel2:#1b2740;--text:#edf2ff;--muted:#9aa9c5;--blue:#7195ff;--cyan:#55d6d0;--border:#293650;--green:#53d69a}
 *{box-sizing:border-box}
-body{margin:0;background:#09111f;color:#eaf0ff;font-family:Arial,sans-serif}
-header{padding:22px 7%;border-bottom:1px solid #24344d;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold;color:#71b7ff}
-.tag{color:#9baec9;font-size:13px}
-main{max-width:1050px;margin:55px auto;padding:20px}
-.hero{text-align:center;margin-bottom:35px}
-h1{font-size:42px;margin-bottom:12px}
-.hero p,.muted{color:#a7b6cc;line-height:1.6}
-.panel{background:#111d30;border:1px solid #263c59;border-radius:15px;padding:25px;margin-bottom:22px}
-label{display:block;font-weight:bold;margin-bottom:12px}
-textarea,input,select{width:100%;padding:14px;border:1px solid #354a68;border-radius:9px;background:#091526;color:white;font-size:15px;margin-bottom:18px}
-textarea{min-height:125px;resize:vertical}
-button{background:#2688ee;color:white;border:0;padding:14px 22px;border-radius:9px;font-size:15px;font-weight:bold;cursor:pointer}
-button:hover{background:#126ac8}
-button:disabled{opacity:.5;cursor:wait}
-.output{display:none}
-.result{background:#091526;border:1px solid #293e5b;padding:17px;border-radius:10px;margin-top:14px;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
-.item{border-left:3px solid #439eff;padding:12px;margin:12px 0;background:#15243a;border-radius:5px}
-footer{text-align:center;padding:30px;color:#71839d;font-size:13px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.6}
+header{padding:20px 6%;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.brand span{color:var(--cyan)}
+.tag{color:var(--muted);font-size:12px}
+main{max-width:1150px;margin:35px auto;padding:0 20px}
+.hero{text-align:center;margin:35px auto 30px;max-width:760px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 14px}
+.hero h1 span{color:var(--cyan)}
+.hero p{color:var(--muted)}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:20px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:22px}
+h2{font-size:19px;margin:0 0 16px}
+h3{font-size:16px;margin:0 0 9px}
+label{display:block;font-size:13px;color:#c5d0e5;margin:15px 0 7px}
+input,textarea,select{width:100%;background:#0d1528;border:1px solid var(--border);border-radius:9px;padding:12px;color:var(--text);font:inherit;outline:none}
+textarea{min-height:145px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+button{border:0;border-radius:9px;padding:12px 16px;background:var(--blue);color:#081020;font-weight:750;cursor:pointer;font-size:14px}
+button:hover{filter:brightness(1.12)}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{width:100%;margin-top:17px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}
+.tab{background:var(--panel2);color:var(--muted);border:1px solid var(--border)}
+.tab.active{background:#24385f;color:white;border-color:var(--blue)}
+.results{min-height:390px}
+.empty{text-align:center;padding:85px 15px;color:var(--muted)}
+.empty .symbol{font-size:42px;margin-bottom:10px}
+.result-section{padding:16px 0;border-bottom:1px solid var(--border)}
+.result-section:last-child{border:0}
+.result-section p,.result-section li{color:#c5d0e5;font-size:14px}
+.result-section ul{padding-left:20px}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.metric{background:#0d1528;border:1px solid var(--border);border-radius:10px;padding:13px}
+.metric strong{font-size:23px;display:block;color:var(--cyan)}
+.metric small{color:var(--muted)}
+.pill{display:inline-block;padding:4px 9px;background:#24385f;color:#b9cbff;border-radius:30px;font-size:11px;margin:3px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+footer{text-align:center;color:var(--muted);padding:35px 15px;font-size:12px}
+.notice{color:var(--muted);font-size:12px;margin-top:15px}
+#status{color:var(--green);font-size:13px;margin-top:10px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">AutoArchitect AI</div>
-<div class="tag">AI Software Engineering Platform</div>
+  <div class="brand">AutoArchitect <span>AI</span></div>
+  <div class="tag">SOFTWARE ENGINEERING INTELLIGENCE PLATFORM · V3.0</div>
 </header>
+
 <main>
 <section class="hero">
-<h1>Build software smarter.</h1>
-<p>Transform your software idea into a structured development architecture.</p>
+  <h1>Turn your software idea into an <span>engineering blueprint.</span></h1>
+  <p>Transform a product concept into architecture, requirements, database plans and development tasks.</p>
 </section>
 
-<section class="panel">
-<h2>Software Idea Interpreter</h2>
-<p class="muted">Describe the application you want to build.</p>
-<label for="idea">Your software idea</label>
-<textarea id="idea" placeholder="Example: I want to build an online learning platform where students can take courses, complete quizzes and track progress."></textarea>
+<div class="layout">
+<aside class="panel">
+  <h2>Project Workspace</h2>
+  <label for="project">Project name</label>
+  <input id="project" placeholder="e.g. LearnHub" value="My Software Project">
 
-<label for="type">Application type</label>
-<select id="type">
-<option>Web Application</option>
-<option>Mobile Application</option>
-<option>SaaS Platform</option>
-<option>AI Application</option>
-<option>Marketplace</option>
-</select>
-<button id="generate" onclick="generateArchitecture()">Generate Architecture</button>
-<p id="status" class="muted"></p>
-</section>
+  <label for="idea">Describe your software idea</label>
+  <textarea id="idea" placeholder="Explain what your software should do, who will use it, and what problems it solves."></textarea>
 
-<section id="output" class="panel output">
-<h2>Your Software Architecture</h2>
-<div id="result" class="result"></div>
-<button onclick="downloadArchitecture()">Download Architecture</button>
+  <label for="type">Application type</label>
+  <select id="type">
+    <option value="saas">SaaS platform</option>
+    <option value="web">Web application</option>
+    <option value="marketplace">Online marketplace</option>
+    <option value="mobile">Mobile application</option>
+    <option value="ai">AI-powered application</option>
+    <option value="business">Business management system</option>
+    <option value="education">Education platform</option>
+  </select>
+
+  <label for="users">Expected users</label>
+  <select id="users">
+    <option value="small">Under 1,000</option>
+    <option value="medium">1,000–100,000</option>
+    <option value="large">More than 100,000</option>
+  </select>
+
+  <button class="primary" onclick="generate()">Generate project blueprint →</button>
+  <div id="status" role="status"></div>
+  <p class="notice">Your project is processed locally in this browser. No account or API key is required.</p>
+</aside>
+
+<section class="panel results">
+  <div class="tabs">
+    <button class="tab active" data-tab="architecture" onclick="showTab('architecture')">Architecture</button>
+    <button class="tab" data-tab="requirements" onclick="showTab('requirements')">Requirements</button>
+    <button class="tab" data-tab="database" onclick="showTab('database')">Database</button>
+    <button class="tab" data-tab="roadmap" onclick="showTab('roadmap')">Roadmap</button>
+  </div>
+  <div id="output" aria-live="polite">
+    <div class="empty">
+      <div class="symbol">⌘</div>
+      <h2>Your engineering workspace is ready.</h2>
+      <p>Enter your software idea and generate your first blueprint.</p>
+    </div>
+  </div>
+  <div class="actions" id="actions" hidden>
+    <button onclick="downloadBlueprint()">Download complete blueprint</button>
+    <button class="secondary" onclick="copyCurrent()">Copy current section</button>
+  </div>
 </section>
+</div>
 </main>
-<footer>AutoArchitect AI © 2026 | Early Prototype</footer>
+
+<footer>AutoArchitect AI · From Idea to Architecture · Early-stage prototype</footer>
 
 <script>
-let architecture = "";
+let blueprint=null;
+let currentTab="architecture";
 
-function generateArchitecture(){
-const idea=document.getElementById("idea").value.trim();
-const type=document.getElementById("type").value;
-if(!idea){
-document.getElementById("status").textContent="Please describe your software idea first.";
-return;
+const words = text => text.toLowerCase().match(/[a-z0-9]+/g)||[];
+const has = (text, terms) => terms.some(term=>text.includes(term));
+
+function generate(){
+ const idea=document.getElementById("idea").value.trim();
+ const project=document.getElementById("project").value.trim()||"Untitled Project";
+ if(idea.length<15){
+  document.getElementById("status").textContent="Please describe your idea in at least 15 characters.";
+  return;
+ }
+ const type=document.getElementById("type").value;
+ const users=document.getElementById("users").value;
+ const text=idea.toLowerCase();
+ const detected=[];
+ const add=(condition,name)=>{if(condition)detected.push(name)};
+ add(has(text,["login","account","user","register","sign in"]),"User accounts and authentication");
+ add(has(text,["payment","subscription","billing","invoice","checkout"]),"Payment and billing");
+ add(has(text,["chat","message","communication"]),"Messaging system");
+ add(has(text,["admin","manage","dashboard","control panel"]),"Administration dashboard");
+ add(has(text,["search","filter","discover"]),"Search and discovery");
+ add(has(text,["upload","file","document","image"]),"File management");
+ add(has(text,["report","analytics","statistics","performance"]),"Analytics and reporting");
+ add(has(text,["notification","alert","email"]),"Notification system");
+ add(has(text,["course","student","teacher","lesson","learning"]),"Learning management");
+ add(has(text,["booking","appointment","schedule","reservation"]),"Booking and scheduling");
+ add(has(text,["product","store","seller","buyer","order","cart"]),"Product and order management");
+ add(has(text,["ai","artificial intelligence","machine learning","automation"]),"AI or automation module");
+ if(detected.length===0)detected.push("Core application functionality","User interface and data management");
+
+ const complexity=Math.min(95,Math.max(15,20+words(idea).length*1.1+detected.length*5+(users==="large"?20:users==="medium"?10:0)));
+ const level=complexity<40?"Low":complexity<70?"Moderate":"High";
+ const architecture=type==="mobile"?"Mobile client → API backend → Database":type==="ai"?"Web client → Application API → AI service layer → Database":type==="marketplace"?"Web client → Marketplace API → Service modules → Database": "Web client → Backend API → Service modules → Database";
+ const database=["Users (id, name, email, created_at)","Projects or primary records (id, owner_id, title, status, created_at)","Activity logs (id, user_id, action, created_at)"];
+ if(has(text,["payment","subscription","billing"]))database.push("Transactions (id, user_id, amount, status, created_at)");
+ if(has(text,["course","student","teacher","learning"]))database.push("Courses (id, title, instructor_id), Enrollments (id, user_id, course_id)");
+ if(has(text,["product","seller","buyer","order","cart"]))database.push("Products (id, seller_id, name, price), Orders (id, buyer_id, status)");
+ if(has(text,["message","chat"]))database.push("Messages (id, sender_id, receiver_id, content, created_at)");
+ if(has(text,["booking","appointment"]))database.push("Bookings (id, user_id, scheduled_at, status)");
+
+ const roles=["Guest visitor","Registered user","Administrator"];
+ if(has(text,["teacher","instructor"]))roles.push("Teacher or instructor");
+ if(has(text,["seller"]))roles.push("Seller");
+ if(has(text,["buyer","customer"]))roles.push("Buyer or customer");
+
+ const requirements=[
+ "The system shall provide a clear interface for its primary user tasks.",
+ "The system shall validate user input before saving information.",
+ "The system shall store and retrieve project data.",
+ "The system shall provide clear success and error messages.",
+ ...detected.map(item=>"The system shall support "+item.toLowerCase()+".")
+ ];
+ const nonfunctional=[
+ "Security: validate inputs and protect private information.",
+ "Performance: optimize frequently used operations.",
+ "Reliability: handle errors without losing saved data.",
+ "Accessibility: support keyboard navigation and readable contrast.",
+ "Maintainability: organize the application into reusable modules.",
+ "Scalability: design services and data storage for expected growth."
+ ];
+ const stories=roles.map(role=>`As a ${role.toLowerCase()}, I want to use the relevant features so that I can complete my tasks.`);
+ const tasks=[
+ "Define product scope and user journeys",
+ "Create interface wireframes and navigation",
+ "Design database schema and relationships",
+ "Build backend API and validation",
+ "Implement authentication and access permissions",
+ "Build the core application modules",
+ "Add error handling and security checks",
+ "Test critical user journeys",
+ "Deploy and monitor the application"
+ ];
+ blueprint={project,idea,type,users,detected,complexity:Math.round(complexity),level,architecture,database,roles,requirements,nonfunctional,stories,tasks};
+ document.getElementById("status").textContent="Blueprint generated successfully.";
+ document.getElementById("actions").hidden=false;
+ showTab("architecture");
 }
-const words=idea.toLowerCase();
-let features=["User interface","User accounts","Core application logic","Data storage","Testing and validation"];
-if(words.includes("payment")||words.includes("buy")||words.includes("sell"))features.push("Payment and transaction management");
-if(words.includes("course")||words.includes("student")||words.includes("learn"))features.push("Learning and progress management");
-if(words.includes("chat")||words.includes("message"))features.push("Messaging system");
-if(words.includes("ai")||words.includes("artificial intelligence"))features.push("AI integration layer");
 
-architecture=
-"AUTOARCHITECT AI — SOFTWARE ARCHITECTURE\n\n"+
-"PROJECT IDEA:\n"+idea+"\n\n"+
-"APPLICATION TYPE:\n"+type+"\n\n"+
-"PROPOSED COMPONENTS:\n"+
-features.map((f,i)=>(i+1)+". "+f).join("\n")+
-"\n\nSUGGESTED DEVELOPMENT ORDER:\n"+
-"1. Define requirements.\n"+
-"2. Design the interface.\n"+
-"3. Build core application logic.\n"+
-"4. Connect data storage.\n"+
-"5. Test each component.\n"+
-"6. Deploy after security and quality checks.\n\n"+
-"STATUS: Initial rule-based architecture proposal.\n"+
-"NOTE: This prototype does not yet generate or test executable software.";
-
-document.getElementById("result").textContent=architecture;
-document.getElementById("output").style.display="block";
-document.getElementById("status").textContent="Architecture generated successfully.";
-document.getElementById("output").scrollIntoView({behavior:"smooth"});
+function section(title,content){
+ return `<div class="result-section"><h3>${title}</h3>${content}</div>`;
 }
-
-function downloadArchitecture(){
-if(!architecture)return;
-const blob=new Blob([architecture],{type:"text/plain"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="autoarchitect-architecture.txt";
-a.click();
-URL.revokeObjectURL(url);
+function list(items){return "<ul>"+items.map(x=>`<li>${escapeHTML(x)}</li>`).join("")+"</ul>"}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function render(){
+ if(!blueprint)return;
+ const b=blueprint;
+ let html="";
+ if(currentTab==="architecture"){
+ html=`<h2>${escapeHTML(b.project)} — Architecture Blueprint</h2>
+ <div class="metric-grid">
+ <div class="metric"><strong>${b.complexity}/100</strong><small>Complexity score</small></div>
+ <div class="metric"><strong>${b.detected.length}</strong><small>Detected modules</small></div>
+ <div class="metric"><strong>${b.level}</strong><small>Complexity level</small></div>
+ </div>
+ ${section("Recommended architecture",`<p>${escapeHTML(b.architecture)}</p>`)}
+ ${section("Detected product modules",b.detected.map(x=>`<span class="pill">${escapeHTML(x)}</span>`).join(""))}
+ ${section("Project overview",`<p>${escapeHTML(b.idea)}</p><p><b>Application type:</b> ${escapeHTML(b.type)}<br><b>Expected users:</b> ${escapeHTML(b.users)}</p>`)}
+ ${section("Technical recommendations",list(["Separate frontend, backend and data responsibilities.","Use secure API endpoints for data exchange.","Add input validation and permission checks.","Create automated tests before production deployment.","Monitor errors, performance and system usage."]))}`;
+ }
+ if(currentTab==="requirements"){
+ html=`<h2>Requirements Intelligence</h2>
+ ${section("User roles",list(b.roles))}
+ ${section("Functional requirements",list(b.requirements))}
+ ${section("Non-functional requirements",list(b.nonfunctional))}
+ ${section("User stories",list(b.stories))}
+ ${section("Acceptance criteria",list(["A user can complete the main workflow successfully.","Invalid input produces a helpful error message.","Authorized users can access permitted features only.","Saved information remains available after reloading."]))}`;
+ }
+ if(currentTab==="database"){
+ html=`<h2>Database Design Suggestions</h2>
+ ${section("Recommended data entities",list(b.database))}
+ ${section("Data design principles",list(["Give each record a unique primary key.","Use foreign keys to connect related records.","Add timestamps to important records.","Protect passwords and sensitive data.","Create indexes for frequently searched fields."]))}
+ ${section("Suggested database technology",`<p>For an initial web application, consider PostgreSQL. For a document-oriented use case, evaluate MongoDB. Choose after confirming the data structure and query requirements.</p>`)}`;
+ }
+ if(currentTab==="roadmap"){
+ html=`<h2>Development Roadmap</h2>
+ ${section("Recommended development sequence",list(b.tasks))}
+ ${section("First release priorities",list(["Deliver one complete core user workflow.","Test with a small group of real users.","Fix usability and reliability problems.","Measure usage before expanding features."]))}
+ ${section("Launch readiness checklist",list(["Requirements reviewed","Architecture reviewed","Database relationships designed","Security checks completed","Core workflows tested","Backup and recovery plan prepared","Deployment and monitoring configured"]))}`;
+ }
+ document.getElementById("output").innerHTML=html;
+ document.querySelectorAll(".tab").forEach(btn=>btn.classList.toggle("active",btn.dataset.tab===currentTab));
+}
+function showTab(tab){
+ currentTab=tab;
+ if(blueprint)render();
+}
+function buildText(){
+ if(!blueprint)return "";
+ const b=blueprint;
+ return `AUTOARCHITECT AI — SOFTWARE ENGINEERING BLUEPRINT\n\nPROJECT: ${b.project}\n\nIDEA:\n${b.idea}\n\nCOMPLEXITY: ${b.complexity}/100 (${b.level})\n\nARCHITECTURE:\n${b.architecture}\n\nDETECTED MODULES:\n${b.detected.join("\n")}\n\nUSER ROLES:\n${b.roles.join("\n")}\n\nFUNCTIONAL REQUIREMENTS:\n${b.requirements.join("\n")}\n\nNON-FUNCTIONAL REQUIREMENTS:\n${b.nonfunctional.join("\n")}\n\nDATABASE SUGGESTIONS:\n${b.database.join("\n")}\n\nUSER STORIES:\n${b.stories.join("\n")}\n\nDEVELOPMENT ROADMAP:\n${b.tasks.join("\n")}\n\nNOTE: Generated using rule-based logic. Review and validate before implementation.`;
+}
+function downloadBlueprint(){
+ if(!blueprint)return;
+ const blob=new Blob([buildText()],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=(blueprint.project.replace(/[^a-z0-9]/gi,"_")||"project")+"_blueprint.txt";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+function copyCurrent(){
+ if(!blueprint)return;
+ const output=document.getElementById("output").innerText;
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+ navigator.clipboard.writeText(output).then(()=>document.getElementById("status").textContent="Section copied.");
+ }else{
+ document.getElementById("status").textContent="Clipboard access unavailable in this browser.";
+ }
 }
 </script>
 </body>
