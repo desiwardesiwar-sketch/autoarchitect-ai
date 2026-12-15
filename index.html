@@ -394,4 +394,135 @@ function copyCurrent(){
 })();
 </script>
 <!-- END CODE GENERATION ENGINE -->
-</html>
+</html
+  <!-- AUTOARCHITECT AI: CUSTOM APP BUILDER -->
+<section id="aa-custom-builder" style="max-width:1100px;margin:35px auto;padding:25px;background:#111827;color:white;border-radius:14px;font-family:Arial,sans-serif;">
+  <h2>Custom App Builder v1.0</h2>
+  <p>Describe your own application to generate a customized starter project.</p>
+
+  <label for="aa-custom-name">Application name</label>
+  <input id="aa-custom-name" placeholder="Example: My Customer Manager" style="display:block;width:100%;box-sizing:border-box;padding:12px;margin:10px 0;">
+
+  <label for="aa-custom-description">What should your application do?</label>
+  <textarea id="aa-custom-description" placeholder="Example: Manage customers, add new records, and track their status." style="display:block;width:100%;box-sizing:border-box;min-height:100px;padding:12px;margin:10px 0;"></textarea>
+
+  <label for="aa-custom-features">Features (separate with commas)</label>
+  <input id="aa-custom-features" placeholder="Example: Add customers, Search records, Track status" style="display:block;width:100%;box-sizing:border-box;padding:12px;margin:10px 0;">
+
+  <button id="aa-custom-generate" style="padding:12px 20px;background:#2563eb;color:white;border:0;border-radius:7px;cursor:pointer;">Build My Custom App</button>
+
+  <div id="aa-custom-result" style="display:none;margin-top:20px;">
+    <h3>Generated Application</h3>
+    <div id="aa-custom-summary" style="padding:15px;background:#1f2937;border-radius:8px;"></div>
+    <h3>Live Preview</h3>
+    <iframe id="aa-custom-preview" title="Custom app preview" style="width:100%;height:450px;background:white;border:1px solid #555;"></iframe>
+    <button id="aa-custom-download" style="margin-top:12px;padding:12px;background:#2563eb;color:white;border:0;border-radius:7px;cursor:pointer;">Download Custom App</button>
+  </div>
+  <p style="font-size:12px;color:#9ca3af;">This version creates a customized browser-based starter app using templates. It does not use an external AI model.</p>
+</section>
+
+<script>
+(function () {
+  const name = document.getElementById("aa-custom-name");
+  const description = document.getElementById("aa-custom-description");
+  const features = document.getElementById("aa-custom-features");
+  const generate = document.getElementById("aa-custom-generate");
+  const result = document.getElementById("aa-custom-result");
+  const summary = document.getElementById("aa-custom-summary");
+  const preview = document.getElementById("aa-custom-preview");
+  const download = document.getElementById("aa-custom-download");
+
+  let generatedHTML = "";
+
+  function safe(value) {
+    return value.replace(/[&<>"']/g, function (c) {
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  generate.addEventListener("click", function () {
+    const appName = name.value.trim();
+    const appDescription = description.value.trim();
+    const featureList = features.value.split(",").map(function (item) {
+      return item.trim();
+    }).filter(Boolean);
+
+    if (!appName || !appDescription) {
+      alert("Please enter an application name and description.");
+      return;
+    }
+
+    const featureHTML = featureList.length
+      ? featureList.map(function (feature) {
+          return '<li>' + safe(feature) + '</li>';
+        }).join("")
+      : "<li>Manage your application records</li><li>Organize information</li>";
+
+    const safeName = safe(appName);
+    const safeDescription = safe(appDescription);
+
+    generatedHTML = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${safeName}</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f1f5f9;color:#172033;margin:0;padding:25px}
+main{max-width:850px;margin:25px auto;background:white;padding:25px;border-radius:12px}
+h1{color:#2563eb}
+li{margin:10px 0}
+input,button{padding:11px;margin:5px 0}
+input{width:70%;max-width:400px}
+button{background:#2563eb;color:white;border:0;border-radius:5px;cursor:pointer}
+.card{background:#eff6ff;padding:15px;border-radius:8px;margin:12px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>${safeName}</h1>
+<p>${safeDescription}</p>
+<div class="card">
+<h2>Application Features</h2>
+<ul>${featureHTML}</ul>
+</div>
+<h2>Add a New Item</h2>
+<input id="newItem" placeholder="Enter an item">
+<button id="addItem">Add Item</button>
+<ul id="itemList"></ul>
+</main>
+<script>
+document.getElementById("addItem").addEventListener("click",function(){
+ const input=document.getElementById("newItem");
+ const value=input.value.trim();
+ if(!value)return;
+ const li=document.createElement("li");
+ li.textContent=value;
+ document.getElementById("itemList").appendChild(li);
+ input.value="";
+});
+<\/script>
+</body>
+</html>`;
+
+    summary.innerHTML = "<strong>" + safeName + "</strong><p>" +
+      safeDescription + "</p><p>Features included: " +
+      featureList.length + "</p>";
+
+    preview.srcdoc = generatedHTML;
+    result.style.display = "block";
+  });
+
+  download.addEventListener("click", function () {
+    if (!generatedHTML) return;
+    const blob = new Blob([generatedHTML], {type:"text/html"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "my-custom-app.html";
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+})();
+</script>
+<!-- END CUSTOM APP BUILDER -->
